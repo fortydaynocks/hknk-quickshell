@@ -14,7 +14,7 @@ Item {
         anchors.fill: parent
 
         font: normalFont
-        color: menuRoot.safetyLock ? theme.colors.accent : theme.colors.dark3
+        color: menuRoot.safetyLock ? theme.colors.accent2 : theme.colors.accent
 
         text: ":: SAFETY LOCK"
     }
@@ -26,11 +26,14 @@ Item {
         implicitHeight: parent.height * 0.75
         implicitWidth: 40
 
-        color: menuRoot.safetyLock ? theme.colors.accent : theme.colors.dark1
+        border.width: strokeWidth
+        border.color:  menuRoot.safetyLock ? theme.colors.accent2 : theme.colors.dark3
+
+        color: menuRoot.safetyLock ? theme.colors.dark3 : theme.colors.bg
 
         Item {
             anchors.fill: parent
-            anchors.margins: 4
+            anchors.margins: 5
 
             Rectangle {
                 x: menuRoot.safetyLock ? parent.width / 2 : 0

@@ -9,6 +9,7 @@ import QtQuick
 import Quickshell.Services.Mpris
 import Quickshell.Services.UPower
 import Quickshell.Hyprland
+import Quickshell.Bluetooth
 
 import qs.theme
 import qs.bar
@@ -52,10 +53,20 @@ Scope {
     property var batteryState: battery ? battery.state : null
     property int maxBatteryPercentage: 100
 
+    //  NETWORK
+    property string network: "no network..."
+    property bool censorNetworkName: false
+
+    //  BLUETOOTH
+    property var btDevices: Bluetooth.devices.values
+
     //  HYPRLAND
     property var hyprMonitors: Hyprland.monitors
     property var hyprThisMonitor: Hyprland.focusedMonitor
     
+    //  OTHER
+    property bool doRGBColors: true
+
     //  OBJECTS
     Bar {}
     Desktop {}
@@ -236,6 +247,9 @@ Scope {
         
         //  HYPRLAND    --  UPDATED ABOVE, WEHN THE THEME CHANGES
         //Quickshell.execDetached( { command: ["sh", "-c", "hyprctl reload"] } )
+    
+        //  RGB
+        if (doRGBColors) { cmd("/home/hekkenok/.config/quickshell/scripts/openRGBColors.sh") }
     }
 
     //  TIME
@@ -269,6 +283,23 @@ Scope {
 
         stdout: StdioCollector {
             onStreamFinished: date = text.trim()
+        }
+    }
+
+    Process {
+        id: netProcess
+
+        command: ["bash", "-c", "nmcli device show | awk 'NR==6 {print $2}'"]
+        running: true
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (text.trim() == "lo") {
+                    network = "no network..."
+                } else {
+                    network = text.trim()
+                }
+            }
         }
     }
 

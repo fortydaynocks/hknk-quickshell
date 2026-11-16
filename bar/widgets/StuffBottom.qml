@@ -35,9 +35,9 @@ RowLayout {
     Text {
         id: netLabel
         font: normalFont
-        color: !(netValue == "no network...") ? theme.colors.accent2 : theme.colors.dark3
+        color: !(shellRoot.network == "no network...") ? theme.colors.accent2 : theme.colors.dark3
         textFormat: Text.RichText
-        text: (censorWifiName ? "*****" : netValue) + " <font color=" + theme.colors.dark2 + ">NET</font>" //
+        text: (shellRoot.censorWifiName ? "*****" : shellRoot.network) + " <font color=" + theme.colors.dark2 + ">NET</font>" //
     }
 
     Separator { text: "|"; color: theme.colors.dark2 }
@@ -68,30 +68,6 @@ RowLayout {
 
 
 
-
-
-
-
-
-
-
-
-    Process {
-        id: netProcess
-
-        command: ["bash", "-c", "nmcli device show | awk 'NR==6 {print $2}'"]
-        running: true
-
-        stdout: StdioCollector {
-            onStreamFinished: {
-                if (text.trim() == "lo") {
-                    netValue = "no network..."
-                } else {
-                    netValue = text.trim()
-                }
-            }
-        }
-    }
 
     Process {
         id: ramProcess

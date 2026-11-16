@@ -112,22 +112,34 @@ PopupWindow {
                         Layout.alignment: Qt.AlignTop
                         implicitWidth: menuFill.width
 
-                        MenuItem { long: 1; tall: 320; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.dark1
+                        MenuItem { long: 1; tall: 320; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.stroke
                             NotifCenter {}
                         }
 
                         Rectangle { Layout.fillWidth: true; implicitHeight: strokeWidth; color: theme.colors.stroke; opacity: 0.5 }
 
-                        MenuItem { long: 1; tall: 40; outlineWidth: strokeWidth;
-                            label: "THEME SWITCHER"
-                            isButton: true
+                        MenuItem { long: 1; tall: 40; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.stroke
+                            Rectangle {
+                                anchors.fill: parent
+                                anchors.margins: padding * 2
+                                color: "transparent"
 
-                            buttonFunction: function(mouse) {
-                                menuRoot.visible = false
-                                themeSwitcher.visible = !themeSwitcher.visible
+                                Network {}
+                            }
+                        }
+
+                        MenuItem { long: 1; tall: 40; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.stroke
+                            Rectangle {
+                                anchors.fill: parent
+                                anchors.margins: padding * 2
+                                color: "transparent"
+
+                                Bluetooth {}
                             }
                         }
                     }
+
+                    
                 }
 
                 ColumnLayout {
@@ -135,11 +147,21 @@ PopupWindow {
 
                     Rectangle { Layout.fillWidth: true; implicitHeight: strokeWidth; color: theme.colors.stroke; opacity: 0.5 }
 
+                    MenuItem { long: 1; tall: 40; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
+                        label: "THEME SWITCHER"
+                        isButton: true
+
+                        buttonFunction: function(mouse) {
+                            menuRoot.visible = false
+                            themeSwitcher.visible = !themeSwitcher.visible
+                        }
+                    }
+
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: padding * 2
 
-                        MenuItem { long: 1; tall: 20; bg_color: "transparent"
+                        MenuItem { long: 1; tall: 20; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
                             PowerOption {
                                 title: "󰐥 POWER"
                                 process: "systemctl poweroff"
@@ -147,7 +169,7 @@ PopupWindow {
                             }
                         }
 
-                        MenuItem { long: 1; tall: 20; bg_color: theme.colors.dark1; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
+                        MenuItem { long: 1; tall: 20; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
                             PowerOption {
                                 title: " RESTART"
                                 process: "systemctl reboot"
@@ -155,7 +177,7 @@ PopupWindow {
                             }
                         }
 
-                        MenuItem { long: 1; tall: 20; bg_color: theme.colors.dark1; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
+                        MenuItem { long: 1; tall: 20; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
                             PowerOption {
                                 title: "󰤄 SLEEP"
                                 process: "systemctl sleep"
@@ -163,7 +185,7 @@ PopupWindow {
                             }
                         }
 
-                        MenuItem { long: 1; tall: 20; bg_color: theme.colors.dark1; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
+                        MenuItem { long: 1; tall: 20; bg_color: theme.colors.bg; outlineWidth: strokeWidth; outlineColor: theme.colors.dark2
                             PowerOption {
                                 title: " WIP"
                                 
