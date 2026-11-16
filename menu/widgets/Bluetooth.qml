@@ -157,7 +157,6 @@ Item {
 
             }
 
-            console.log(btDeviceNames)
             btDeviceNames = nameString
         }
     }
