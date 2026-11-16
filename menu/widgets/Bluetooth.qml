@@ -13,28 +13,8 @@ Item {
     property int pauseFactor: 2
     property bool hovering: false
 
-    property var btDeviceNames: {
-        let names = []
-        let nameString = ""
-
-        for (let device of btDevices) {
-            if (device.name != null && device.connected) {
-                names.push(device.name)
-
-            }
-        }
-
-        for (let nameIndex in names) {
-            if (nameIndex == 0) {
-                nameString += names[nameIndex]
-
-            } else {
-                nameString += " | " + names[nameIndex]
-            }
-
-        }
-    }
-    
+    property var btDeviceNames: ""
+    property bool hasDevices: btDeviceNames != ""
 
     RowLayout {
         anchors.left: parent.left
@@ -49,12 +29,12 @@ Item {
             implicitWidth: strokeWidth
             implicitHeight: parent.height
             
-            color: btDevices.length > 0 ? theme.colors.accent2 : theme.colors.dark2
+            color: hasDevices ? theme.colors.accent2 : theme.colors.dark2
         }
         
         Text {
             font: normalFont
-            color: btDevices.length > 0 ? theme.colors.accent : theme.colors.dark2
+            color: hasDevices ? theme.colors.accent : theme.colors.dark2
             
             text: " 󰂯 BLUETOOTH"
         }
@@ -73,9 +53,9 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
 
                 font: normalFont
-                color: btDevices.length > 0 ? theme.colors.accent2 : theme.colors.dark2
+                color: hasDevices ? theme.colors.accent2 : theme.colors.dark2
                 
-                text: btDevices.length > 0 ? btDeviceNames : "no devices..."
+                text: hasDevices ? btDeviceNames : "no devices..."
 
                 Timer {
                     interval: 1000
@@ -155,4 +135,38 @@ Item {
         }
     }
 
+    function updateDevices() {
+        {
+            let names = []
+            let nameString = ""
+
+            for (let device of btDevices) {
+                if (device.name != null && device.connected) {
+                    names.push(device.name)
+
+                }
+            }
+
+            for (let nameIndex in names) {
+                if (nameIndex == 0) {
+                    nameString += names[nameIndex]
+
+                } else {
+                    nameString += " | " + names[nameIndex]
+                }
+
+            }
+
+            console.log(btDeviceNames)
+            btDeviceNames = nameString
+        }
+    }
+
+    Timer {
+        interval: 1000
+        running: true
+        repeat: true
+
+        onTriggered: { updateDevices() }
+    }
 }
