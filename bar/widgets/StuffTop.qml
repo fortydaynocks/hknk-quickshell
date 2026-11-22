@@ -18,7 +18,7 @@ RowLayout {
     Rectangle {
         id: nameRec
 
-        implicitWidth: 0
+        implicitWidth: nameLabel.width
         implicitHeight: parent.parent.height
         
         color: "transparent"
@@ -32,8 +32,6 @@ RowLayout {
             color: theme.colors.dark3
 
             text: topLevelName
-
-            onTextChanged: { nameChangeAnim.restart() }
         }
     }
 
@@ -59,4 +57,15 @@ RowLayout {
             ColorAnimation { target: sepRight; property: "color"; to: "transparent"; duration: 300 }
         }
     }
+
+    Connections {
+        target: Hyprland
+
+        function onActiveToplevelChanged () {
+            nameChangeAnim.restart()
+
+        }
+    }
+
+    Component.onCompleted: nameChangeAnim.start()
 }
