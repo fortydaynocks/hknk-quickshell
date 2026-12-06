@@ -8,9 +8,9 @@ import Quickshell.Services.SystemTray
 import qs.bar
 
 
-RowLayout {
+ColumnLayout {
     id: root
-
+    Layout.alignment: Qt.AlignHCenter
     spacing: padding * 2
 
     Repeater {
@@ -23,8 +23,8 @@ RowLayout {
             verticalAlignment: Image.AlignVCenter
 
             source: modelData.icon
-            sourceSize.width: barSize * 0.5
-            sourceSize.height: barSize * 0.5
+            sourceSize.width: barSize * 0.6
+            sourceSize.height: barSize * 0.6
 
             PopupWindow {
                 id: itemWindow
