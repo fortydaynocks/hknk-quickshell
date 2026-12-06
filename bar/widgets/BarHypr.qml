@@ -7,7 +7,7 @@ import QtQuick.Layouts
 
 import Quickshell.Hyprland
 
-RowLayout {
+ColumnLayout {
     id: root
     spacing: padding * 2
 
@@ -25,10 +25,10 @@ RowLayout {
             property var workspaceData: Hyprland.workspaces.values.find(w => w.id == modelData)
             property bool isThisWindow: Hyprland.focusedWorkspace.name ? modelData == Hyprland.focusedWorkspace.name : false
 
-            implicitWidth: barSize * 0.2
-            implicitHeight: barSize * 0.2
+            implicitWidth: barSize * 0.25
+            implicitHeight: barSize * 0.25
 
-            rotation: 45
+            rotation: 0
 
             color: isThisWindow ? activeColor : (workspaceData ? theme.colors.dark3 : theme.colors.dark2)
         }

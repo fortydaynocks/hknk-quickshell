@@ -2,28 +2,46 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
+import Quickshell.Networking
 import QtQuick.Layouts
 
 Rectangle {
     id: root
 
-    property string networkName: "no network..."
-    property bool hasNetwork: true
+    property var networkDevice: {
+        for (let foundNetworkDevice of Networking.devices.values) {
+            if (foundNetworkDevice.connected == true) {
+                return foundNetworkDevice
+            }
+        }
+    }
+    property var network: {
+        for (let foundNetwork of networkDevice.networks.values) {
+            if (foundNetwork.connected == true) {
+                return foundNetwork
+            }
+        }
+    }
+    property bool hasNetwork: Networking.connectivity != (NetworkConnectivity.None || NetworkConnectivity.Unknown)
+    property string networkName: network.name || "no network..."
+    //property string networkItem: {
+        //let strength = Networking.connectivity
+    //}
+
     property bool panelOpen: false
 
-    implicitWidth: barSize * 0.5
-    implicitHeight: barSize * 0.5
+    implicitWidth: barSize
+    implicitHeight: barSize
 
     color: "transparent"
+
+    Component.onCompleted: {console.log( network.name || "no network..." )}
 
     Text {
         anchors.centerIn: parent
 
-        font.family: theme.font.family
-        font.weight: 900
-        font.pointSize: 10
-
-        color: hasNetwork ? theme.colors.accent2 : theme.colors.accent
+        font.family: theme.font.family; font.weight: 900; font.pointSize: 10
+        color: hasNetwork ? theme.colors.accent : theme.colors.dark2
         
         text: "󰤨"
     }
@@ -36,7 +54,7 @@ Rectangle {
         anchor.rect.y: panel.itemPosition(root).y
 
         implicitWidth: layout.implicitWidth + (padding * 2)
-        implicitHeight: root.height + (padding * 2)
+        implicitHeight: root.height
         visible: false
 
         color: "transparent"
@@ -73,10 +91,7 @@ Rectangle {
                     }
 
                     Text {
-                        font.family: theme.font.family
-                        font.weight: 900
-                        font.pointSize: 10
-
+                        font.family: theme.font.family; font.weight: 900; font.pointSize: 10
                         color: theme.colors.bg
                         
                         text: networkName
@@ -85,14 +100,18 @@ Rectangle {
                     Text {
                         visible: hasNetwork
 
-                        font.family: theme.font.family
-                        font.weight: 900
-                        font.pointSize: 10
-
+                        font.family: theme.font.family; font.weight: 900; font.pointSize: 10
                         color: theme.colors.bg
                         opacity: 0.5
                         
-                        text: " |"
+                        text: " | "
+                    }
+
+                    Text {
+                        font.family: theme.font.family; font.weight: 900; font.pointSize: 10
+                        color: theme.colors.bg
+                        
+                        text: ConnectionState.toString(network.state).toUpperCase() || "DISCONNECTED"
                     }
                 }
 

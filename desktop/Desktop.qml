@@ -75,15 +75,13 @@ Scope {
                             let itemPos = item.mapToGlobal(-desktopPanel.screen.x, -desktopPanel.screen.y)
                             
                             let brightness = wallpaperSampler.sample(itemPos.x, itemPos.y, item.width, item.height)
-                            console.log(brightness)
                             return brightness
                         }
                         
-                        onPaint: { console.log("e3") }
-                        onImageLoaded: { console.log("e2"); requestPaint() }
+                        onImageLoaded: { requestPaint() }
                         Component.onCompleted: { loadImage(myData.wallpaper) }
 
-                        Connections { target: myData; function onWallpaperChanged() { console.log("e"); wallpaperSampler.loadImage(myData.wallpaper) } }
+                        Connections { target: myData; function onWallpaperChanged() { wallpaperSampler.loadImage(myData.wallpaper) } }
                     }
 
                     

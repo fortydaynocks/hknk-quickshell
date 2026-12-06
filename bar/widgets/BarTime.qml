@@ -8,7 +8,7 @@ Rectangle {
     id: root
 
     implicitWidth: barSidebar.implicitWidth
-    implicitHeight: barSidebar.implicitHeight + (padding * 2)
+    implicitHeight: layout.implicitHeight + (padding * 2)
     
     color: theme.colors.accent
 

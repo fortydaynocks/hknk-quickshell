@@ -14,6 +14,7 @@ Scope {
     id: barRoot
 
     property int barSize: 26
+    property int menuSize: 300
     property int borderSize: 20
 
     property int padding: 4
@@ -66,14 +67,18 @@ Scope {
                         id: panelLayout
                         anchors.fill: parent
 
+                        spacing: 0
+
                         Rectangle {
                             implicitHeight: parent.height
-                            implicitWidth: 300
+                            implicitWidth: barRoot.menuOpen ? menuSize : 0
                             
                             color: theme.colors.bg
                             
 
                         }
+
+                        Item { implicitWidth: padding; visible: barRoot.menuOpen }
                         
                         Rectangle {
                             id: barSidebar
@@ -94,10 +99,20 @@ Scope {
                             }
 
                             ColumnLayout {
+                                anchors.centerIn: parent
+                                spacing: padding
+
+                                BarHypr {}
+                            }
+
+                            ColumnLayout {
                                 anchors.bottom: parent.bottom
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: padding
 
+                                BarMemory {}
+                                BarBluetooth {}
+                                BarNetwork {}
                                 BarMenuButton { id: barMenuButton }
                             }
 
@@ -109,7 +124,7 @@ Scope {
                                     anchors.fill: parent
                                     spacing: padding
 
-                                    //  LEFT
+                                    //  TOP
                                     RowLayout {
                                         spacing: padding
 
@@ -133,17 +148,20 @@ Scope {
                                         
                                     }
 
-                                    //  RIGHT
+                                    //  BOTTOM
                                     RowLayout {
                                         spacing: padding
                                         
                                         Layout.alignment: Qt.AlignRight
                                         Layout.fillWidth: true
                                         
+                                        
                                         //BarStats {}
                                         //Text { font.family: theme.font.family; font.weight: 900; font.pointSize: 10; color: theme.colors.dark2; text: "]" }
                                     }
                                 }
+
+                                Behavior on implicitWidth { NumberAnimation { duration: 200; easing.type: Easing.OutCirc } }
                             }
                             
                             Item {
@@ -162,7 +180,7 @@ Scope {
                                     color: "transparent"
                                     style: Text.Outline
                                     styleColor: theme.colors.accent
-                                    opacity: 0.1
+                                    opacity: 0
 
                                     text: "󱎘󱎘󱎘󱎘"
                                 }
