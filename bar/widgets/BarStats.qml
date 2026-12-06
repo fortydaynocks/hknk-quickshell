@@ -8,8 +8,6 @@ import Quickshell.Services.Pipewire
 RowLayout {
     id: root
 
-    anchors.centerIn: parent
-
     property int volumeValue: Math.round(Pipewire.defaultAudioSink.audio.volume * 100)
     property bool volumeMuted: Pipewire.defaultAudioSink.audio.muted
 

@@ -37,7 +37,7 @@ Rectangle {
 
         implicitWidth: layout.implicitWidth + (padding * 2)
         implicitHeight: root.height + (padding * 2)
-        visible: true
+        visible: false
 
         color: "transparent"
 

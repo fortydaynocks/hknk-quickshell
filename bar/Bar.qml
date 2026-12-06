@@ -13,7 +13,7 @@ import qs.menu
 Scope {
     id: barRoot
 
-    property int barSize: 42
+    property int barSize: 30
     property int borderSize: 20
 
     property int padding: 4
@@ -47,15 +47,18 @@ Scope {
                 //}
 
                 PanelWindow {
+                    id: panel
                     screen: modelData
 
                     anchors.bottom: true
                     anchors.left: true
                     anchors.right: true
 
-                    margins { left: 4; right: 4; bottom: 4 }
+                    margins.left: padding
+                    margins.right: padding
+                    margins.bottom: padding
 
-                    implicitHeight: 32
+                    implicitHeight: barSize
 
                     color: "transparent"
 
@@ -66,11 +69,56 @@ Scope {
                         border.color: theme.colors.stroke
 
                         color: theme.colors.bg
+
+                        Item {
+                            anchors.fill: parent
+                            anchors.margins: padding * 2
+
+                            RowLayout {
+                                anchors.fill: parent
+                                spacing: padding
+
+                                //  LEFT
+                                RowLayout {
+                                    spacing: padding
+
+                                    Layout.alignment: Qt.AlignLeft
+                                    Layout.fillWidth: true
+
+                                    BarTime {}
+                                    BarTray {}
+                                    //Text { font.family: theme.font.family; font.weight: 900; font.pointSize: 10; color: theme.colors.dark2; text: "[" }
+                                }
+
+                                //  CENTER
+                                RowLayout {
+                                    spacing: padding
+
+                                    Layout.alignment: Qt.AlignHCenter
+                                    Layout.fillWidth: true
+
+                                    BarHypr {}
+
+                                    
+                                }
+
+                                //  RIGHT
+                                RowLayout {
+                                    spacing: padding
+                                    
+                                    Layout.alignment: Qt.AlignRight
+                                    Layout.fillWidth: true
+                                    
+                                    BarStats {}
+                                    //Text { font.family: theme.font.family; font.weight: 900; font.pointSize: 10; color: theme.colors.dark2; text: "]" }
+                                }
+                            }
+                        }
                     }
                 }
 
                 PanelWindow {
-                    id: panel
+                    id: panelOld
                     screen: modelData
 
                     property bool menuShowing: false
@@ -100,7 +148,7 @@ Scope {
 
                         color: theme.colors.bg
 
-                        Hypr { anchors.centerIn: parent }
+                        //Hypr { anchors.centerIn: parent }
 
                         WrapperItem {
                             anchors.fill: parent
@@ -115,12 +163,12 @@ Scope {
                                     implicitWidth: parent.width
                                     spacing: padding
                                     
-                                    Item {}
-                                    MenuButton { Layout.alignment: Qt.AlignHCenter }
-                                    Item {}
-                                    Time {}
+                                    //Item {}
+                                    //MenuButton { Layout.alignment: Qt.AlignHCenter }
+                                    //Item {}
+                                    //Time {}
                                     //Notifs {}
-                                    Separator { text: ""; color: theme.colors.dark2; Layout.alignment: Qt.AlignHCenter }
+                                    //Separator { text: ""; color: theme.colors.dark2; Layout.alignment: Qt.AlignHCenter }
                                 }
 
                                 ColumnLayout {
@@ -135,22 +183,22 @@ Scope {
                                     spacing: padding
                                     Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
 
-                                    Media {}
+                                    //Media {}
 
-                                    BarWiFi {}
+                                    //BarWiFi {}
 
                                     //Bluetooth {}
-                                    Separator { text: ""; color: theme.colors.dark2; Layout.alignment: Qt.AlignHCenter }
-                                    SystemTray {}
+                                    //Separator { text: ""; color: theme.colors.dark2; Layout.alignment: Qt.AlignHCenter }
+                                    //SystemTray {}
                                     //Separator { text: ""; color: theme.colors.dark2; Layout.alignment: Qt.AlignHCenter }
                                     //Power {}
-                                    Item {}
+                                    //Item {}
                                 }
                             }
                         }
                     }
 
-                    Menu {}
+                    //Menu {}
                 }      
             }
         }
