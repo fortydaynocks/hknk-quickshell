@@ -28,23 +28,45 @@ Scope {
             Scope {
                 required property var modelData
 
-                PanelWindow { id: gapTop; screen: modelData; anchors.top: true; anchors.left: true; anchors.right: true; implicitHeight: borderSize; color: theme.colors.bg
-                    Rectangle { anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; implicitWidth: (parent.width - (borderSize * 2)) + strokeWidth; implicitHeight: strokeWidth; color: theme.colors.stroke }
+                //PanelWindow { id: gapTop; screen: modelData; anchors.top: true; anchors.left: true; anchors.right: true; implicitHeight: borderSize; color: theme.colors.bg
+                    //Rectangle { anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; implicitWidth: (parent.width - (borderSize * 2)) + strokeWidth; implicitHeight: strokeWidth; color: theme.colors.stroke }
                 
-                    StuffTop {}
-                }
-                PanelWindow { id: gapBottom; screen: modelData; anchors.bottom: true; anchors.left: true; anchors.right: true; implicitHeight: borderSize; color: theme.colors.bg
-                    Rectangle { anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter; implicitWidth: (parent.width - (borderSize * 2)) + strokeWidth; implicitHeight: strokeWidth; color: theme.colors.stroke }
+                    //StuffTop {}
+                //}
+                //PanelWindow { id: gapBottom; screen: modelData; anchors.bottom: true; anchors.left: true; anchors.right: true; implicitHeight: borderSize; color: theme.colors.bg
+                    //Rectangle { anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter; implicitWidth: (parent.width - (borderSize * 2)) + strokeWidth; implicitHeight: strokeWidth; color: theme.colors.stroke }
                 
-                    StuffBottom {}
-                }
-                PanelWindow { id: gapLeft; screen: modelData; anchors.top: true; anchors.bottom: true; anchors.left: true; implicitWidth: borderSize; color: theme.colors.bg
-                    exclusiveZone: barSize + borderSize
-                    Rectangle { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; implicitWidth: strokeWidth; implicitHeight: parent.height; color: theme.colors.stroke }
-                    //Component.onCompleted: panel.visible = true //  HAS TO LOAD FIRST
-                }
-                PanelWindow { id: gapRight; screen: modelData; anchors.top: true; anchors.bottom: true; anchors.right: true; implicitWidth: borderSize; color: theme.colors.bg
-                    Rectangle { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; implicitWidth: strokeWidth; implicitHeight: parent.height; color: theme.colors.stroke }
+                    //StuffBottom {}
+                //}
+                //PanelWindow { id: gapLeft; screen: modelData; anchors.top: true; anchors.bottom: true; anchors.left: true; implicitWidth: borderSize; color: theme.colors.bg
+                    //exclusiveZone: barSize + borderSize
+                    //Rectangle { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; implicitWidth: strokeWidth; implicitHeight: parent.height; color: theme.colors.stroke }
+                //}
+                //PanelWindow { id: gapRight; screen: modelData; anchors.top: true; anchors.bottom: true; anchors.right: true; implicitWidth: borderSize; color: theme.colors.bg
+                    //Rectangle { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; implicitWidth: strokeWidth; implicitHeight: parent.height; color: theme.colors.stroke }
+                //}
+
+                PanelWindow {
+                    screen: modelData
+
+                    anchors.bottom: true
+                    anchors.left: true
+                    anchors.right: true
+
+                    margins { left: 4; right: 4; bottom: 4 }
+
+                    implicitHeight: 32
+
+                    color: "transparent"
+
+                    Rectangle {
+                        anchors.fill: parent
+
+                        border.width: strokeWidth
+                        border.color: theme.colors.stroke
+
+                        color: theme.colors.bg
+                    }
                 }
 
                 PanelWindow {
@@ -64,7 +86,7 @@ Scope {
                     color: "transparent"
                     focusable: true
 
-                    //visible: false
+                    visible: false
                     
                     Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
@@ -115,7 +137,8 @@ Scope {
 
                                     Media {}
 
-                                    //WiFi {}
+                                    BarWiFi {}
+
                                     //Bluetooth {}
                                     Separator { text: ""; color: theme.colors.dark2; Layout.alignment: Qt.AlignHCenter }
                                     SystemTray {}

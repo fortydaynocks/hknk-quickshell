@@ -1,28 +1,28 @@
 {
-  "wallpaper": "/home/hekkenok/.config/quickshell/theme/wallpapers/wallhaven-4yp1gx.png",
+  "wallpaper": "/home/hekkenok/.config/quickshell/theme/wallpapers/wallhaven-vmgd6p.png",
   "alpha": "100",
   "special": {
-    "background": "#000003",
-    "foreground": "#ffffff",
-    "cursor": "#ffffff",
-    "border": "#ffffff"
+    "background": "#010203",
+    "foreground": "#fffff9",
+    "cursor": "#fffff9",
+    "border": "#fffff9"
   },
   "colors": {
-    "color0": "#000003",
-    "color1": "#04041d",
-    "color2": "#1e1e25",
-    "color3": "#36363c",
-    "color4": "#434352",
-    "color5": "#555557",
-    "color6": "#81817e",
-    "color7": "#e1e1c5",
-    "color8": "#00000c",
-    "color9": "#050524",
-    "color10": "#25252e",
-    "color11": "#43434b",
-    "color12": "#535366",
-    "color13": "#6a6a6c",
-    "color14": "#a1a19d",
-    "color15": "#ffffff"
+    "color0": "#010203",
+    "color1": "#070a1d",
+    "color2": "#191c20",
+    "color3": "#102226",
+    "color4": "#b45757",
+    "color5": "#9c7262",
+    "color6": "#8e766a",
+    "color7": "#ffe0ba",
+    "color8": "#070b0f",
+    "color9": "#080c24",
+    "color10": "#1f2328",
+    "color11": "#142a2f",
+    "color12": "#e16c6c",
+    "color13": "#c38e7a",
+    "color14": "#b19384",
+    "color15": "#fffff9"
   }
 }

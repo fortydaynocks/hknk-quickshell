@@ -62,13 +62,13 @@ Singleton {
             }
 
             property var font: {
-                "family": "JetBrainsMono Nerd Font Propo",
+                "family": "Agave Nerd Font Propo",
                 "bold": true,
                 "size": 10
             }
 
             property var fontSmall: {
-                "family": "JetBrainsMono Nerd Font Propo",
+                "family": "Agave Nerd Font Propo",
                 "bold": true,
                 "size": 6
             }

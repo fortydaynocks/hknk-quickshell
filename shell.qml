@@ -34,6 +34,9 @@ Scope {
     property var smallFont: ThemeManager.smallFont
     property var bigFont: ThemeManager.bigFont
 
+    property int padding: 4
+    property int strokeWidth: 2
+
     //  TIME
     property string timeH: ""
     property string timeM: ""
@@ -324,5 +327,5 @@ Scope {
             //updateTheme(myData.wallpaper)
 
         }
-    }
+    } 
 }
