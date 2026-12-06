@@ -37,11 +37,11 @@ Rectangle {
 
             text: Qt.formatTime(clock.date, "mm")
         }
+    }
 
-        SystemClock {
-            id: clock
-            precision: SystemClock.Seconds
-            
-        }
+    SystemClock {
+        id: clock
+        precision: SystemClock.Seconds
+        
     }
 }
