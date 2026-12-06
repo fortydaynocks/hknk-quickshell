@@ -4,33 +4,44 @@ import QtQuick
 
 import QtQuick.Layouts
 
-RowLayout {
+Rectangle {
     id: root
-    spacing: padding
 
-    Text {
-        font.family: theme.font.family
-        font.weight: 900
-        font.pointSize: 10
+    implicitWidth: barSidebar.implicitWidth
+    implicitHeight: barSidebar.implicitHeight + (padding * 2)
+    
+    color: theme.colors.accent
 
-        color: theme.colors.accent2
+    ColumnLayout {
+        id: layout
 
-        text: Qt.formatTime(clock.date, "hh")
-    }
+        anchors.centerIn: parent
+        spacing: padding
 
-    Text {
-        font.family: theme.font.family
-        font.weight: 400
-        font.pointSize: 10
+        Text {
+            font.family: theme.font.family
+            font.weight: 900
+            font.pointSize: 10
 
-        color: theme.colors.accent2
+            color: theme.colors.bg
 
-        text: Qt.formatTime(clock.date, "mm")
-    }
+            text: Qt.formatTime(clock.date, "hh")
+        }
 
-    SystemClock {
-        id: clock
-        precision: SystemClock.Seconds
-        
+        Text {
+            font.family: theme.font.family
+            font.weight: 900
+            font.pointSize: 10
+
+            color: theme.colors.bg
+
+            text: Qt.formatTime(clock.date, "mm")
+        }
+
+        SystemClock {
+            id: clock
+            precision: SystemClock.Seconds
+            
+        }
     }
 }

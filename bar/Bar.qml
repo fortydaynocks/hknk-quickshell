@@ -13,7 +13,7 @@ import qs.menu
 Scope {
     id: barRoot
 
-    property int barSize: 30
+    property int barSize: 26
     property int borderSize: 20
 
     property int padding: 4
@@ -50,68 +50,153 @@ Scope {
                     id: panel
                     screen: modelData
 
+                    anchors.top: true
                     anchors.bottom: true
                     anchors.left: true
-                    anchors.right: true
 
-                    margins.left: padding
-                    margins.right: padding
+                    margins.top: padding
                     margins.bottom: padding
+                    margins.left: padding
 
-                    implicitHeight: barSize
+                    implicitWidth: panelLayout.implicitWidth
 
                     color: "transparent"
 
-                    Rectangle {
+                    RowLayout {
+                        id: panelLayout
                         anchors.fill: parent
 
-                        border.width: strokeWidth
-                        border.color: theme.colors.stroke
+                        Rectangle {
+                            implicitHeight: parent.height
+                            implicitWidth: 300
+                            
+                            color: theme.colors.bg
+                            
 
-                        color: theme.colors.bg
+                        }
+                        
+                        Rectangle {
+                            id: barSidebar
 
-                        Item {
-                            anchors.fill: parent
-                            anchors.margins: padding * 2
+                            Layout.fillHeight: true
+                            implicitWidth: barSize
 
-                            RowLayout {
-                                anchors.fill: parent
+                            color: theme.colors.bg
+                            
+                            clip: true
+
+                            ColumnLayout {
+                                anchors.top: parent.top
+                                anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: padding
 
-                                //  LEFT
+                                BarTime {}
+                            }
+
+                            ColumnLayout {
+                                anchors.bottom: parent.bottom
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                spacing: padding
+
+                                BarMenuButton { id: barMenuButton }
+                            }
+
+                            Item {
+                                anchors.fill: parent
+                                anchors.margins: padding * 2
+
                                 RowLayout {
+                                    anchors.fill: parent
                                     spacing: padding
 
-                                    Layout.alignment: Qt.AlignLeft
-                                    Layout.fillWidth: true
+                                    //  LEFT
+                                    RowLayout {
+                                        spacing: padding
 
-                                    BarTime {}
-                                    BarTray {}
-                                    //Text { font.family: theme.font.family; font.weight: 900; font.pointSize: 10; color: theme.colors.dark2; text: "[" }
+                                        Layout.alignment: Qt.AlignLeft
+                                        Layout.fillWidth: true
+
+                                        //BarTime {}
+                                        //BarTray {}
+                                        //Text { font.family: theme.font.family; font.weight: 900; font.pointSize: 10; color: theme.colors.dark2; text: "[" }
+                                    }
+
+                                    //  CENTER
+                                    RowLayout {
+                                        spacing: padding
+
+                                        Layout.alignment: Qt.AlignHCenter
+                                        Layout.fillWidth: true
+
+                                        //BarHypr {}
+
+                                        
+                                    }
+
+                                    //  RIGHT
+                                    RowLayout {
+                                        spacing: padding
+                                        
+                                        Layout.alignment: Qt.AlignRight
+                                        Layout.fillWidth: true
+                                        
+                                        //BarStats {}
+                                        //Text { font.family: theme.font.family; font.weight: 900; font.pointSize: 10; color: theme.colors.dark2; text: "]" }
+                                    }
                                 }
+                            }
+                            
+                            Item {
+                                x: barSize * 1.5
+                                anchors.verticalCenter: parent.verticalCenter
 
-                                //  CENTER
-                                RowLayout {
-                                    spacing: padding
-
-                                    Layout.alignment: Qt.AlignHCenter
-                                    Layout.fillWidth: true
-
-                                    BarHypr {}
-
+                                Text {
+                                    anchors.centerIn: parent
+                                    rotation: -90
                                     
+                                    font.family: theme.font.family
+                                    font.weight: 900
+                                    font.pointSize: 80
+                                    font.letterSpacing: 20
+
+                                    color: "transparent"
+                                    style: Text.Outline
+                                    styleColor: theme.colors.accent
+                                    opacity: 0.1
+
+                                    text: "󱎘󱎘󱎘󱎘"
                                 }
+                            }
+                            
+                            Rectangle {
+                                id: barOverlay
 
-                                //  RIGHT
-                                RowLayout {
-                                    spacing: padding
-                                    
-                                    Layout.alignment: Qt.AlignRight
-                                    Layout.fillWidth: true
-                                    
-                                    BarStats {}
-                                    //Text { font.family: theme.font.family; font.weight: 900; font.pointSize: 10; color: theme.colors.dark2; text: "]" }
+                                anchors.top: parent.top
+
+                                implicitWidth: parent.width
+                                implicitHeight: barRoot.menuOpen ? panel.height - barMenuButton.height - padding : 0
+                                
+                                color: theme.colors.accent2
+                                clip: true
+
+                                Item {
+                                    y: (labelSidebar.implicitWidth / 2) + padding
+                                    anchors.horizontalCenter: parent.horizontalCenter
+
+                                    Text {
+                                        id: labelSidebar
+
+                                        anchors.centerIn: parent
+                                        rotation: -90
+
+                                        font.family: theme.font.family; font.weight: 900; font.pointSize: 15
+
+                                        color: theme.colors.bg
+                                        text: "SIDEBAR::"
+                                    }
                                 }
+                                
+                                Behavior on implicitHeight { NumberAnimation { duration: 200; easing.type: Easing.OutCirc } }
                             }
                         }
                     }
