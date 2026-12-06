@@ -20,7 +20,7 @@ Scope {
     property int padding: 4
     property int strokeWidth: 2
 
-    property bool menuOpen: true
+    property bool menuOpen: false
 
     Variants {
         model: Quickshell.screens

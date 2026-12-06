@@ -38,7 +38,7 @@ Rectangle {
             
             horizontalAlignment: Text.AlignRight
             maximumLineCount: 4
-            wrapMode: Text.WrapAnywhere
+            wrapMode: Text.WordWrap
             elide: Text.ElideRight
 
             text: mediaTitle.toUpperCase()
@@ -56,7 +56,7 @@ Rectangle {
                 font.family: theme.font.family; font.weight: 900; font.pointSize: 10
 
                 maximumLineCount: 3
-                wrapMode: Text.WrapAnywhere
+                wrapMode: Text.WordWrap
                 elide: Text.ElideLeft
 
                 color: mainColor
