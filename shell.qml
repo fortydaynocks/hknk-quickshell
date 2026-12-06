@@ -69,7 +69,7 @@ Scope {
 
     //  OBJECTS
     Bar {}
-    Desktop {}
+    //Desktop {}
 
     //  CONNECTIONS
     Connections {
