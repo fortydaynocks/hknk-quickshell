@@ -6,8 +6,8 @@ Rectangle {
     id: root
 
     property bool hovering: false
-    property var colorOuter: barRoot.menuOpen ? theme.colors.accent2 : theme.colors.accent
-    property var colorInner: barRoot.menuOpen ? theme.colors.bg : theme.colors.bg
+    property var colorOuter: theme.colors.accent
+    property var colorInner: theme.colors.bg
 
     implicitWidth: barSidebar.width
     implicitHeight: barSidebar.width

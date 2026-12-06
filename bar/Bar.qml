@@ -55,9 +55,9 @@ Scope {
                     anchors.bottom: true
                     anchors.left: true
 
-                    margins.top: padding
-                    margins.bottom: padding
-                    margins.left: padding
+                    //margins.top: padding
+                    //margins.bottom: padding
+                    //margins.left: padding
 
                     implicitWidth: panelLayout.implicitWidth
 
@@ -110,7 +110,7 @@ Scope {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: padding
 
-                                BarMemory {}
+                                BarGauges {}
                                 BarBluetooth {}
                                 BarNetwork {}
                                 BarMenuButton { id: barMenuButton }
@@ -194,7 +194,7 @@ Scope {
                                 implicitWidth: parent.width
                                 implicitHeight: barRoot.menuOpen ? panel.height - barMenuButton.height - padding : 0
                                 
-                                color: theme.colors.accent2
+                                color: theme.colors.accent
                                 clip: true
 
                                 Item {
@@ -207,10 +207,10 @@ Scope {
                                         anchors.centerIn: parent
                                         rotation: -90
 
-                                        font.family: theme.font.family; font.weight: 900; font.pointSize: 15
+                                        font.family: theme.fontBlack; font.weight: 800; font.pointSize: 15
 
                                         color: theme.colors.bg
-                                        text: "SIDEBAR::"
+                                        text: "SIDEBAR"
                                     }
                                 }
                                 
@@ -302,7 +302,12 @@ Scope {
                     }
 
                     //Menu {}
-                }      
+                }
+
+                PanelWindow { screen: modelData; anchors.top: true; anchors.right: true; implicitWidth: screen.width - panel.width; implicitHeight: strokeWidth; color: theme.colors.accent }
+                PanelWindow { screen: modelData; anchors.bottom: true; anchors.right: true; implicitWidth: screen.width - panel.width; implicitHeight: strokeWidth; color: theme.colors.accent }
+                PanelWindow { screen: modelData; anchors.top: true; anchors.bottom: true; anchors.left: true; implicitWidth: strokeWidth; color: theme.colors.accent }
+                PanelWindow { screen: modelData; anchors.top: true; anchors.bottom: true; anchors.right: true; implicitWidth: strokeWidth; color: theme.colors.accent }
             }
         }
     }

@@ -42,7 +42,7 @@ Singleton {
             property string menuIcon: ""
             property int strokeWidth: 2
             property real bg_transparency: 0.8
-
+            
             property var colors: {
                 "bg": Qt.alpha(hellwalJson.json.colors.color0, bg_transparency),
                 "stroke": hellwalJson.json.colors.color11,
@@ -72,6 +72,7 @@ Singleton {
                 "bold": true,
                 "size": 6
             }
+            property var fontBlack: "Montserrat"
         }
     }
 
