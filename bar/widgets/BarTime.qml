@@ -19,23 +19,23 @@ Rectangle {
         spacing: 0
 
         Text {
-            font.family: theme.font.family
-            font.weight: 900
-            font.pointSize: 12.5
+            Layout.alignment: Qt.AlignHCenter
+            horizontalAlignment: Text.AlignHCenter
 
+            font.family: theme.font.family; font.weight: 900; font.pointSize: 11
             color: theme.colors.bg
 
-            text: Qt.formatTime(clock.date, "hh")
+            text: Qt.formatTime(clock.date, "󱑂")
         }
 
         Text {
-            font.family: theme.font.family
-            font.weight: 900
-            font.pointSize: 12.5
+            Layout.alignment: Qt.AlignHCenter
+            horizontalAlignment: Text.AlignHCenter
 
+            font.family: theme.fontBlack; font.weight: 800; font.pointSize: 11
             color: theme.colors.bg
 
-            text: Qt.formatTime(clock.date, "mm")
+            text: Qt.formatTime(clock.date, "hh\nmm")
         }
     }
 

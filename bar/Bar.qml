@@ -72,7 +72,7 @@ Scope {
                             ColumnLayout {
                                 anchors.top: parent.top
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                spacing: padding * 2
+                                spacing: padding
 
                                 Text {
                                     Layout.alignment: Qt.AlignHCenter
@@ -89,7 +89,7 @@ Scope {
 
                             ColumnLayout {
                                 anchors.centerIn: parent
-                                spacing: padding * 2
+                                spacing: padding
 
                                 BarHypr {}
                             }
@@ -97,7 +97,7 @@ Scope {
                             ColumnLayout {
                                 anchors.bottom: parent.bottom
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                spacing: padding * 2
+                                spacing: padding
 
                                 Rectangle { Layout.alignment: Qt.AlignHCenter; implicitWidth: parent.width - (padding * 2); implicitHeight: strokeWidth; color: theme.colors.dark2 }
                                 BarGauges {}
