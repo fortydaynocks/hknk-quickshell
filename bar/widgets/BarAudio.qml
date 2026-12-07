@@ -4,8 +4,15 @@ import QtQuick
 
 import QtQuick.Layouts
 
-Rectangle {
+Item {
     id: root
+
+    property var usedColor: {
+        if (audio_volumeMuted) { return theme.colors.dark2 }
+        else if (audio_volume <= 0) { return theme.colors.dark3 }
+        return theme.colors.accent
+    }
+
 
     property var labelIcon: {
         if (audio_volumeMuted) { return "󰖁" }
@@ -20,18 +27,32 @@ Rectangle {
     }
 
     implicitWidth: barSize
-    implicitHeight: barSize
+    implicitHeight: layout.implicitHeight + (padding * 2)
 
-    color: "transparent"
+    ColumnLayout {
+        id: layout
 
-    Text {
-        id: label
         anchors.centerIn: parent
+        spacing: padding
 
-        font.family: theme.font.family; font.weight: 900; font.pointSize: 12.5
-        color: audio_volume > 0 ? theme.colors.accent : theme.colors.dark2
-        
-        text: labelIcon
+        Text {
+            id: label
+            anchors.centerIn: parent
+
+            font.family: theme.font.family; font.weight: 900; font.pointSize: 12.5
+            color: usedColor
+            
+            text: labelIcon
+        }
+
+        Text {
+            Layout.alignment: Qt.AlignHCenter
+
+            font.family: theme.fontBlack; font.weight: 800; font.pointSize: 10
+            color: usedColor
+            
+            text: audio_volumeMuted ? "󱎘" : audio_volume
+        }
     }
 
     //BarBluetoothPopup { id: popup }

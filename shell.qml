@@ -51,11 +51,20 @@ Scope {
     property var mediaArt: media ? media.trackArtUrl : mediaArtPlaceholder
     property var mediaPlaying: media ? media.isPlaying : false
     
+    //  ----------------------------------------------------------------------------------------- |
     //  BATTERY
+
     property var battery: UPower.displayDevice.isLaptopBattery ? UPower.displayDevice : null
     property real batteryPercentage: battery ? battery.percentage : 0
     property var batteryState: battery ? battery.state : null
     property int maxBatteryPercentage: 100
+
+    property real battery_percentage: battery ? battery.percentage : 0
+    property var battery_state: battery ? battery.state : null
+    property int battery_maxPercentage: 100
+    property int battery_low: battery_percentage <= 0.2
+    property int battery_critical: battery_percentage <= 0.1
+    property int battery_charging: battery_state == UPowerDeviceState.Charging
 
     //  NETWORK
     property string network: "no network..."
@@ -64,7 +73,7 @@ Scope {
     //  BLUETOOTH
     property var btDevices: Bluetooth.devices.values
 
-    //  -------------------------------------------------------------------------------------------
+    //  ----------------------------------------------------------------------------------------- |
     //  AUDIO
 
     property bool audio_volumeMuted: Pipewire.defaultAudioSink.audio.muted

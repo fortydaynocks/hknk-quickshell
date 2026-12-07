@@ -14,6 +14,7 @@ Scope {
     id: barRoot
 
     property int barSize: 28
+    property int detailsSize: 20
     property int menuSize: barSize * 18
     property int borderSize: 20
 
@@ -99,10 +100,14 @@ Scope {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: padding
 
+                                Rectangle { Layout.alignment: Qt.AlignHCenter; implicitWidth: parent.width - (padding * 2); implicitHeight: strokeWidth; color: theme.colors.dark2 }
                                 BarGauges {}
                                 BarAudio {}
                                 BarBluetooth {}
                                 BarNetwork {}
+                                Rectangle { visible: battery; Layout.alignment: Qt.AlignHCenter; implicitWidth: parent.width - (padding * 2); implicitHeight: strokeWidth; color: theme.colors.dark2 }
+                                BarBattery {}
+
                                 BarMenuButton { id: barMenuButton }
                             }
                             
@@ -142,8 +147,8 @@ Scope {
                     }
                 }
 
-                PanelWindow { screen: modelData; anchors.top: true; anchors.right: true; implicitWidth: screen.width - panel.width; implicitHeight: strokeWidth; color: theme.colors.accent }
-                PanelWindow { screen: modelData; anchors.bottom: true; anchors.right: true; implicitWidth: screen.width - panel.width; implicitHeight: strokeWidth; color: theme.colors.accent }
+                PanelWindow { screen: modelData; anchors.top: true; anchors.left: true; anchors.right: true; implicitHeight: strokeWidth; color: theme.colors.accent }
+                PanelWindow { screen: modelData; anchors.bottom: true; anchors.left: true; anchors.right: true; implicitHeight: strokeWidth; color: theme.colors.accent }
                 PanelWindow { screen: modelData; visible: !barRoot.menuOpen; anchors.top: true; anchors.bottom: true; anchors.left: true; implicitWidth: strokeWidth; color: theme.colors.accent }
                 PanelWindow { screen: modelData; anchors.top: true; anchors.bottom: true; anchors.right: true; implicitWidth: strokeWidth; color: theme.colors.accent }
             }
