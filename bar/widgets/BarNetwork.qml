@@ -39,7 +39,7 @@ Rectangle {
         anchors.centerIn: parent
 
         font.family: theme.font.family; font.weight: 900; font.pointSize: 10
-        color: hasNetwork ? theme.colors.accent : theme.colors.dark2
+        color: hasNetwork ? theme.colors.accent : Qt.darker(theme.colors.accent, 3)
         
         text: "󰤨"
     }

@@ -13,7 +13,7 @@ import qs.menu
 Scope {
     id: barRoot
 
-    property int barSize: 26
+    property int barSize: 28
     property int menuSize: barSize * 18
     property int borderSize: 20
 
@@ -73,6 +73,15 @@ Scope {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: padding
 
+                                Text {
+                                    Layout.alignment: Qt.AlignHCenter
+                                    font.family: theme.fontBlack; font.weight: 900; font.pointSize: 20; lineHeight: 0.5
+
+                                    color: theme.colors.accent
+
+                                    text: "✦\n✦\n✦"
+                                }
+
                                 BarTime {}
                                 Item {}
                                 BarTray {}
@@ -91,6 +100,7 @@ Scope {
                                 spacing: padding
 
                                 BarGauges {}
+                                BarAudio {}
                                 BarBluetooth {}
                                 BarNetwork {}
                                 BarMenuButton { id: barMenuButton }

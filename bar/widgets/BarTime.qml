@@ -16,12 +16,12 @@ Rectangle {
         id: layout
 
         anchors.centerIn: parent
-        spacing: padding
+        spacing: 0
 
         Text {
             font.family: theme.font.family
             font.weight: 900
-            font.pointSize: 10
+            font.pointSize: 12.5
 
             color: theme.colors.bg
 
@@ -31,7 +31,7 @@ Rectangle {
         Text {
             font.family: theme.font.family
             font.weight: 900
-            font.pointSize: 10
+            font.pointSize: 12.5
 
             color: theme.colors.bg
 

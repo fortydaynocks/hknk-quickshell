@@ -13,6 +13,8 @@ ColumnLayout {
     Layout.alignment: Qt.AlignHCenter
     spacing: padding * 2
 
+    visible: false
+
     Repeater {
         model: SystemTray.items
 

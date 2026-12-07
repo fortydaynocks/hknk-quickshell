@@ -34,7 +34,7 @@ Item {
             implicitWidth: root.popupOpen ? parent.width : 0
             implicitHeight: parent.width
             
-            color: hasDevices ? theme.colors.accent : theme.colors.dark2
+            color: hasDevices ? theme.colors.accent : theme.colors.dark3
             clip: true
             
             RowLayout {
@@ -56,7 +56,7 @@ Item {
 
                         anchors.centerIn: parent
                         font.family: theme.fontBlack; font.weight: 800; font.pointSize: 10
-                        color: hasDevices ? theme.colors.accent : theme.colors.dark2
+                        color: hasDevices ? theme.colors.accent : theme.colors.dark3
                         
                         text: "BLUETOOTH"
                     }

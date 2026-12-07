@@ -10,6 +10,7 @@ import Quickshell.Services.Mpris
 import Quickshell.Services.UPower
 import Quickshell.Hyprland
 import Quickshell.Bluetooth
+import Quickshell.Services.Pipewire
 
 import qs.theme
 import qs.bar
@@ -62,6 +63,14 @@ Scope {
 
     //  BLUETOOTH
     property var btDevices: Bluetooth.devices.values
+
+    //  -------------------------------------------------------------------------------------------
+    //  AUDIO
+
+    property bool audio_volumeMuted: Pipewire.defaultAudioSink.audio.muted
+    property int audio_volume: Math.round(Pipewire.defaultAudioSink.audio.volume * 100)
+
+    PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
 
     //  HYPRLAND
     property var hyprMonitors: Hyprland.monitors
