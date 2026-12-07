@@ -56,7 +56,7 @@ Scope {
                             Menu {}
                         }
 
-                        Item { implicitWidth: padding; visible: barRoot.menuOpen }
+                        Rectangle { Layout.fillHeight: true; implicitWidth: padding; color: theme.colors.bg; visible: barRoot.menuOpen }
                         
                         Rectangle {
                             id: barSidebar
