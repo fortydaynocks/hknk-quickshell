@@ -7,127 +7,211 @@ import Quickshell.Widgets
 
 import Quickshell.Services.Mpris
 
+import qs.components
+
 Rectangle {
     id: root
 
-    property var media: Mpris.players.values[Mpris.players.values.length - 1] || null
-    property var mediaArtist: media ? media.trackArtist : "?"
-    property var mediaTitle: media ? media.trackTitle : ""
-    property var mediaPlaying: media ? media.isPlaying : false
-
-    property var mainColor: Qt.lighter(getMediaColorsAdj()[1], 1.5) || theme.colors.accent
+    property var mediaPosFormat: Math.floor(media.position / 60) + ":" + Math.floor(media.position % 60).toString().padStart(2, "0") || "0:00"
+    property var mediaLengthFormat: Math.floor(media.length / 60) + ":" + Math.floor(media.length % 60).toString().padStart(2, "0") || "0:00"
 
     Layout.fillWidth: true
-    implicitHeight: 200
+    implicitHeight: 110
 
+    border.width: strokeWidth; border.color: mediaColor
     color: theme.colors.bg
 
-    border.color: mainColor
-    border.width: strokeWidth
+    ColumnLayout {
+        id: layout
 
-    Item {
         anchors.fill: parent
-        anchors.margins: padding + (strokeWidth * 2)
-        clip: true
-    
-        Text {
-            anchors.fill: parent
+        anchors.margins: padding * 2
 
-            font.family: theme.fontBlack; font.weight: 800; font.pointSize: 17.5
-            color: mainColor
-            
-            horizontalAlignment: Text.AlignRight
-            maximumLineCount: 4
-            wrapMode: Text.WordWrap
-            elide: Text.ElideRight
+        spacing: padding
 
-            text: mediaTitle.toUpperCase()
+        RowLayout {
+            spacing: padding
+
+            Item {
+                implicitWidth: labelTitle.implicitHeight + (padding  * 2)
+                implicitHeight: labelTitle.height
+
+                Text {
+                    id: labelTitle
+
+                    //horizontalAlignment: Text.AlignRight
+
+                    anchors.centerIn: parent
+                    rotation: -90
+
+                    font.family: theme.fontBlack; font.weight: 800; font.pointSize: 10
+                    color: theme.colors.white
+
+                    text: "MEDIA"
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                color: mediaColor
+
+                Item {
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    anchors.margins: padding
+
+                    x: layoutButtons.implicitWidth + (padding * 4)
+                    implicitWidth: parent.width * 0.4
+
+                    MenuCava { opacity: 0.15 }
+                }
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: padding
+                    spacing: padding
+
+                    visible: true
+
+                    ColumnLayout {
+                        id: layoutButtons
+
+                        spacing: padding
+
+                        Rectangle {
+                            implicitWidth: 25
+                            implicitHeight: 25
+
+                            color: theme.colors.bg
+
+                            Text {
+                                anchors.centerIn: parent
+
+                                font.family: theme.font.family; font.weight: 900; font.pointSize: 15
+                                color: media_playing ? theme.colors.white : mediaColor
+
+                                text: "󰒭"
+                            }
+                        }
+
+                        Rectangle {
+                            implicitWidth: 25
+                            implicitHeight: 25
+
+                            color: theme.colors.bg
+
+                            Text {
+                                anchors.centerIn: parent
+
+                                font.family: theme.font.family; font.weight: 900; font.pointSize: 15
+                                color: media_playing ? theme.colors.white : mediaColor
+
+                                text: media_playing ? "󰏤" : "󰐊"
+                            }
+                        }
+                    }
+
+                    ColumnLayout {
+                        id: layoutNames
+                        spacing: 0
+
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignRight
+
+                            elide: Text.ElideRight; maximumLineCount: 1
+                            font.family: theme.fontBlack; font.weight: 800; font.pointSize: 12
+                            style: Text.Outline; styleColor: theme.colors.bg
+                            color: mediaColor
+
+                            text: media_artist
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignRight
+                            
+                            elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.WordWrap
+                            font.family: theme.fontBlack; font.weight: 800; font.pointSize: 12
+                            color: theme.colors.bg
+
+                            text: media_title
+                        }
+                    }
+                }
+            }
+
+            Rectangle { 
+                implicitWidth: parent.height
+                implicitHeight: parent.height
+                
+                color: theme.colors.bg
+
+                Shape_Focus { anchors.fill: parent; color: theme.colors.white; z: 2 }
+
+                Image {
+                    anchors.fill: parent
+                    anchors.margins: 0
+
+                    source: media_art || media_artPlaceholder
+                    
+                }
+            }
         }
 
         RowLayout {
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            
+            spacing: padding * 2
+
             Text {
-                Layout.alignment: Qt.AlignLeft
+                maximumLineCount: 1
+                font.family: theme.fontBlack; font.weight: 100; font.pointSize: 8
+                color: theme.colors.white
+
+                text: mediaPosFormat
+            }
+
+            Text {
+                maximumLineCount: 1
+                font.family: theme.fontBlack; font.weight: 100; font.pointSize: 8
+                color: mediaColor
+
+                text: "[ PAUSED ]"
+
+                visible: !media.isPlaying
+            }
+
+            Rectangle {
                 Layout.fillWidth: true
+                Layout.alignment: Qt.AlignHCenter
 
-                font.family: theme.font.family; font.weight: 900; font.pointSize: 10
+                implicitHeight: strokeWidth
 
-                maximumLineCount: 3
-                wrapMode: Text.WordWrap
-                elide: Text.ElideLeft
+                color: Qt.darker(mediaColor, 4)
 
-                color: mainColor
-                opacity: 0.5
+                Rectangle {
+                    anchors.left: parent.left
 
-                text: mediaArtist.toUpperCase()
-                
-                //visible: false
-            }
+                    implicitWidth: parent.width * (media.position / media.length)
+                    implicitHeight: parent.height
 
-            Rectangle {
-                Layout.alignment: Qt.AlignBottom
-
-                implicitWidth: root.width * 0.125
-                implicitHeight: root.width * 0.125
-
-                color: theme.colors.bg
-
-                Text {
-                    anchors.centerIn: parent
-
-                    font.family: theme.font.family; font.weight: 900; font.pointSize: 25
-                    color: mainColor
-
-                    text: "󰐊"
+                    color: mediaColor
                 }
             }
 
-            Rectangle {
-                Layout.alignment: Qt.AlignBottom
+            Text {
+                maximumLineCount: 1
+                font.family: theme.fontBlack; font.weight: 100; font.pointSize: 8
+                color: theme.colors.white
 
-                implicitWidth: root.width * 0.125
-                implicitHeight: root.width * 0.125
-
-                color: theme.colors.bg
-
-                Text {
-                    anchors.centerIn: parent
-
-                    font.family: theme.font.family; font.weight: 900; font.pointSize: 25
-                    color: mainColor
-
-                    text: "󰒭"
-                }
+                text: mediaLengthFormat
             }
-
         }
-    } 
-
-    ColorQuantizer {
-        id: colorQ
-        source: mediaArt || mediaArtPlaceholder
-
-        depth: 1
-        rescaleSize: 32
     }
 
-    function getMediaColors() {
-        return colorQ.colors
-    }
-
-    function getMediaColorsAdj() {
-        let colors = getMediaColors()
-        let newColors = []
-        let minValue = 0.5
-
-        for (let color of colors) {
-            let newColor = Qt.hsva(color.hsvHue, color.hsvSaturation, Math.max(color.hsvValue, minValue), color.a)
-            newColors.push(newColor)
-        }
-
-        return newColors
+    FrameAnimation {
+        running: true
+        onTriggered: media.positionChanged()
     }
 }

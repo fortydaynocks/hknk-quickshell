@@ -15,6 +15,7 @@ import Quickshell.Services.Pipewire
 import qs.theme
 import qs.bar
 import qs.desktop
+import qs.components
 
 Scope {
     id: shellRoot
@@ -43,13 +44,51 @@ Scope {
     property string timeM: ""
     property string date: ""
 
+    //  ----------------------------------------------------------------------------------------- |
     //  MEDIA
     property var media: Mpris.players.values[Mpris.players.values.length - 1] || null
-    property var mediaArtist: media ? media.trackArtist : "?"
-    property var mediaTitle: media ? media.trackTitle : ""
-    property var mediaArtPlaceholder: ""//Qt.resolvedUrl(Quickshell.shellPath("images/audio-placeholder.png"))
-    property var mediaArt: media ? media.trackArtUrl : mediaArtPlaceholder
-    property var mediaPlaying: media ? media.isPlaying : false
+    property var media_artist: media ? media.trackArtist : "?"
+    property var media_title: media ? media.trackTitle : ""
+    property var media_artPlaceholder: ""//Qt.resolvedUrl(Quickshell.shellPath("images/audio-placeholder.png"))
+    property var media_art: media ? media.trackArtUrl : mediaArtPlaceholder
+    property var media_playing: media ? media.isPlaying : false
+
+    property var mediaColor: Qt.lighter(colorQ.getMediaColorsAdj()[1], 1.5) || theme.colors.white
+
+    ColorQuantizer {
+        id: colorQ
+        source: media_art || media_artPlaceholder
+
+        depth: 1
+        rescaleSize: 32
+
+        function getMediaColors() { return colorQ.colors }
+
+        function getMediaColorsAdj() {
+            let colors = getMediaColors()
+            let newColors = []
+            let minValue = 0.5
+
+            for (let color of colors) {
+                let newColor = Qt.hsva(color.hsvHue, color.hsvSaturation, Math.max(color.hsvValue, minValue), color.a)
+                newColors.push(newColor)
+            }
+
+            return newColors
+        }
+    }
+
+    Connections {
+        target: media
+
+        function onTrackArtUrlChanged () {
+            if (!media) { return }
+
+            var newArt = media.trackArtUrl
+            if (newArt && newArt != "") { media_art = newArt }
+
+        }
+    }
     
     //  ----------------------------------------------------------------------------------------- |
     //  BATTERY
@@ -74,6 +113,36 @@ Scope {
     property var btDevices: Bluetooth.devices.values
 
     //  ----------------------------------------------------------------------------------------- |
+    //  MEMORY
+
+    property real memoryFree: 1
+    property real memoryTotal: 1
+
+    Process {
+        id: processMemoryFree
+
+        command: ["sh", "-c", "free -h --si | awk '/^Mem:/ {print $7}'"]
+        running: true
+
+        stdout: StdioCollector {
+            onStreamFinished: shellRoot.memoryFree = text.trim()
+        }
+    }
+
+    Process {
+        id: processMemoryTotal
+
+        command: ["sh", "-c", "free -h --si | awk '/^Mem:/ {print $2}'"]
+        running: true
+
+        stdout: StdioCollector {
+            onStreamFinished: shellRoot.memoryTotal = text.trim()
+        }
+    }
+
+    Timer { interval: 500; running: true; repeat: true; onTriggered: { processMemoryFree.running = true; processMemoryTotal.running = true } }
+
+    //  ----------------------------------------------------------------------------------------- |
     //  AUDIO
 
     property bool audio_volumeMuted: Pipewire.defaultAudioSink.audio.muted
@@ -91,44 +160,6 @@ Scope {
     //  OBJECTS
     Bar {}
     Desktop {}
-
-    //  CONNECTIONS
-    Connections {
-        target: media
-
-        function onTrackArtUrlChanged () {
-            if (!media) { return }
-
-            var newArt = media.trackArtUrl
-            if (newArt && newArt != "") { mediaArt = newArt }
-
-        }
-    }
-
-    ColorQuantizer {
-        id: colorQ
-        source: mediaArt || mediaArtPlaceholder
-
-        depth: 1
-        rescaleSize: 32
-    }
-
-    function getMediaColors() {
-        return colorQ.colors
-    }
-
-    function getMediaColorsAdj() {
-        let colors = getMediaColors()
-        let newColors = []
-        let minValue = 0.3
-
-        for (let color of colors) {
-            let newColor = Qt.hsva(color.hsvHue, color.hsvSaturation, Math.max(color.hsvValue, minValue), color.a)
-            newColors.push(newColor)
-        }
-
-        return newColors
-    }
 
     //  DATA
     FileView {
@@ -255,8 +286,6 @@ Scope {
         configEditor.edit("~/.config/fuzzel/fuzzel.ini", "selection-text", "=", theme.colors.dark3, "fuzzelColor")
         configEditor.edit("~/.config/fuzzel/fuzzel.ini", "selection-match", "=", theme.colors.bg, "fuzzelColor")
 
-        console.log("after: ", theme.colors.bg)
-
         //Quickshell.execDetached( { command: ["sh", "-c", "sed -i 's/background=.*/background=" + fuzzelColor(themeData.colors.bg) + "/' ~/.config/fuzzel/fuzzel.ini"] } )
         //Quickshell.execDetached( { command: ["sh", "-c", "sed -i 's/border=.*/border=" + fuzzelColor(themeData.colors.stroke) + "/' ~/.config/fuzzel/fuzzel.ini"] } )
         //Quickshell.execDetached( { command: ["sh", "-c", "sed -i 's/text=.*/text=" + fuzzelColor(themeData.colors.dark3) + "/' ~/.config/fuzzel/fuzzel.ini"] } )
@@ -271,6 +300,19 @@ Scope {
     
         //  RGB
         if (doRGBColors) { cmd("/home/hekkenok/.config/quickshell/scripts/openRGBColors.sh") }
+    }
+
+    function colorLerp(colorA, colorB, alpha) {
+        let newColor = Qt.rgba(0, 0, 0, 0)
+        colorA = Qt.color(colorA)
+        colorB = Qt.color(colorB)
+    
+        newColor.r = colorA.r + ((colorB.r - colorA.r) * alpha)
+        newColor.g = colorA.g + ((colorB.g - colorA.g) * alpha)
+        newColor.b = colorA.b + ((colorB.b - colorA.b) * alpha)
+        newColor.a = colorA.a + ((colorB.a - colorA.a) * alpha)
+
+        return newColor
     }
 
     //  TIME

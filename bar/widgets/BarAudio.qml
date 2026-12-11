@@ -37,7 +37,6 @@ Item {
 
         Text {
             id: label
-            anchors.centerIn: parent
 
             font.family: theme.font.family; font.weight: 900; font.pointSize: 12.5
             color: usedColor

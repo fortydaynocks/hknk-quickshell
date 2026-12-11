@@ -41,10 +41,10 @@ Singleton {
             property string wallpaper: ""
             property string menuIcon: ""
             property int strokeWidth: 2
-            property real bg_transparency: 0.8
+            property real bg_transparency: 1
             
             property var colors: {
-                "bg": Qt.alpha(hellwalJson.json.colors.color0, bg_transparency),
+                "bg": "#000000",//Qt.alpha(hellwalJson.json.colors.color0, bg_transparency),
                 "stroke": hellwalJson.json.colors.color11,
                 
                 "dark1": hellwalJson.json.colors.color1, 
@@ -57,6 +57,7 @@ Singleton {
 
                 "white": "#ffffff",
                 "black": "#000000",
+                "grey": "#222222",
                 "transparent": "#00000000",
                 "critical": "#ff0000",
             }
@@ -72,7 +73,7 @@ Singleton {
                 "bold": true,
                 "size": 6
             }
-            property var fontBlack: "Montserrat"
+            property var fontBlack: "Furore"
         }
     }
 
