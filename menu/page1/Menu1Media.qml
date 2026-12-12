@@ -8,6 +8,7 @@ import Quickshell.Widgets
 import Quickshell.Services.Mpris
 
 import qs.components
+import qs.menu.page1
 
 Rectangle {
     id: root
@@ -65,7 +66,7 @@ Rectangle {
                     x: layoutButtons.implicitWidth + (padding * 4)
                     implicitWidth: parent.width * 0.4
 
-                    MenuCava { opacity: 0.15 }
+                    Menu1Cava { opacity: 0.15; visible: media.isPlaying }
                 }
 
                 RowLayout {

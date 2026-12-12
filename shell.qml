@@ -11,6 +11,7 @@ import Quickshell.Services.UPower
 import Quickshell.Hyprland
 import Quickshell.Bluetooth
 import Quickshell.Services.Pipewire
+import Quickshell.Networking
 
 import qs.theme
 import qs.bar
@@ -47,8 +48,8 @@ Scope {
     //  ----------------------------------------------------------------------------------------- |
     //  MEDIA
     property var media: Mpris.players.values[Mpris.players.values.length - 1] || null
-    property var media_artist: media ? media.trackArtist : "?"
-    property var media_title: media ? media.trackTitle : ""
+    property var media_artist: media ? media.trackArtist : "no artist"
+    property var media_title: media ? media.trackTitle : "Unnamed"
     property var media_artPlaceholder: ""//Qt.resolvedUrl(Quickshell.shellPath("images/audio-placeholder.png"))
     property var media_art: media ? media.trackArtUrl : mediaArtPlaceholder
     property var media_playing: media ? media.isPlaying : false
@@ -105,43 +106,97 @@ Scope {
     property int battery_critical: battery_percentage <= 0.1
     property int battery_charging: battery_state == UPowerDeviceState.Charging
 
+    //  ----------------------------------------------------------------------------------------- |
     //  NETWORK
-    property string network: "no network..."
+
+    property var network_device: {
+        for (let foundNetworkDevice of Networking.devices.values) {
+            if (foundNetworkDevice.connected == true) {
+                return foundNetworkDevice
+            }
+        }
+    }
+
+    property var network: {
+        for (let foundNetwork of network_device.networks.values) {
+            if (foundNetwork.connected == true) {
+                return foundNetwork
+            }
+        }
+    }
+    
+    property bool hasNetwork: Networking.connectivity != (NetworkConnectivity.None || NetworkConnectivity.Unknown)
+    property string network_name: network.name || "DSCN."
+
     property bool censorNetworkName: false
 
+    //  ----------------------------------------------------------------------------------------- |
     //  BLUETOOTH
+
     property var btDevices: Bluetooth.devices.values
 
     //  ----------------------------------------------------------------------------------------- |
     //  MEMORY
 
-    property real memoryFree: 1
+    property real memoryUsed: 1
     property real memoryTotal: 1
 
     Process {
-        id: processMemoryFree
+        id: processMemoryUsed
 
-        command: ["sh", "-c", "free -h --si | awk '/^Mem:/ {print $7}'"]
+        command: ["sh", "-c", "free --si | awk '/^Mem:/ {print $3}'"]
         running: true
 
         stdout: StdioCollector {
-            onStreamFinished: shellRoot.memoryFree = text.trim()
+            onStreamFinished: memoryUsed = (Number(text.trim()) / 1000000).toFixed(1)
+            
         }
     }
 
     Process {
         id: processMemoryTotal
 
-        command: ["sh", "-c", "free -h --si | awk '/^Mem:/ {print $2}'"]
+        command: ["sh", "-c", "free --si | awk '/^Mem:/ {print $2}'"]
         running: true
 
         stdout: StdioCollector {
-            onStreamFinished: shellRoot.memoryTotal = text.trim()
+            onStreamFinished: memoryTotal = (Number(text.trim()) / 1000000).toFixed(1)
         }
     }
 
-    Timer { interval: 500; running: true; repeat: true; onTriggered: { processMemoryFree.running = true; processMemoryTotal.running = true } }
+    Timer { interval: 500; running: true; repeat: true; onTriggered: { processMemoryUsed.running = true; processMemoryTotal.running = true } }
 
+    //  ----------------------------------------------------------------------------------------- |
+    //  DISK
+
+    property real diskLeft: 1
+    property real diskTotal: 1
+    
+    Process {
+        id: processDiskLeft
+
+        command: ["bash", "-c", "df | awk 'NR==2 {print $4}'"]
+        running: true
+
+        stdout: StdioCollector {
+            onStreamFinished: diskLeft = (Number(text.trim()) / 1048576).toFixed(1)
+        }
+    }
+
+    Process {
+        id: processDiskTotal
+
+        command: ["bash", "-c", "df | awk 'NR==2 {print $2}'"]
+        running: true
+
+        stdout: StdioCollector {
+            onStreamFinished: diskTotal = (Number(text.trim()) / 1048576).toFixed(1)
+        }
+    }
+
+
+    Timer { interval: 500; running: true; repeat: true; onTriggered: { processDiskLeft.running = true; processDiskTotal.running = true } }
+    
     //  ----------------------------------------------------------------------------------------- |
     //  AUDIO
 
@@ -150,16 +205,36 @@ Scope {
 
     PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
 
+    //  ----------------------------------------------------------------------------------------- |
     //  HYPRLAND
+
     property var hyprMonitors: Hyprland.monitors
     property var hyprThisMonitor: Hyprland.focusedMonitor
     
+    //  ----------------------------------------------------------------------------------------- |
+    //  UPTIME
+
+    property string uptime: ""
+
+    Process {
+        id: processUptime
+
+        command: ["bash", "-c", "uptime | awk ' {print $1}'"]
+        running: true
+
+        stdout: StdioCollector {
+            onStreamFinished: uptime = Qt.formatTime(text.trim(), "hh'h' mm'm' ss's'").toUpperCase()
+        }
+    }
+
+    Timer { interval: 1000; running: true; repeat: true; onTriggered: { processUptime.running = true } }
+
     //  OTHER
     property bool doRGBColors: true
 
     //  OBJECTS
     Bar {}
-    Desktop {}
+    //Desktop {}
 
     //  DATA
     FileView {
@@ -304,8 +379,8 @@ Scope {
 
     function colorLerp(colorA, colorB, alpha) {
         let newColor = Qt.rgba(0, 0, 0, 0)
-        colorA = Qt.color(colorA)
-        colorB = Qt.color(colorB)
+        colorA = Qt.color(colorA) || Qt.rgba(0, 0, 0, 0)
+        colorB = Qt.color(colorB) || Qt.rgba(0, 0, 0, 0)
     
         newColor.r = colorA.r + ((colorB.r - colorA.r) * alpha)
         newColor.g = colorA.g + ((colorB.g - colorA.g) * alpha)
@@ -346,23 +421,6 @@ Scope {
 
         stdout: StdioCollector {
             onStreamFinished: date = text.trim()
-        }
-    }
-
-    Process {
-        id: netProcess
-
-        command: ["bash", "-c", "nmcli device show | awk 'NR==6 {print $2}'"]
-        running: true
-
-        stdout: StdioCollector {
-            onStreamFinished: {
-                if (text.trim() == "lo") {
-                    network = "no network..."
-                } else {
-                    network = text.trim()
-                }
-            }
         }
     }
 

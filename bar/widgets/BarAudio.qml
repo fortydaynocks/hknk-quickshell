@@ -33,10 +33,11 @@ Item {
         id: layout
 
         anchors.centerIn: parent
-        spacing: padding
+        spacing: 0
 
         Text {
             id: label
+            Layout.alignment: Qt.AlignHCenter
 
             font.family: theme.font.family; font.weight: 900; font.pointSize: 12.5
             color: usedColor
@@ -47,7 +48,7 @@ Item {
         Text {
             Layout.alignment: Qt.AlignHCenter
 
-            font.family: theme.fontBlack; font.weight: 800; font.pointSize: 10
+            font.family: theme.fontBlack; font.weight: 400; font.pointSize: 10
             color: usedColor
             
             text: audio_volumeMuted ? "󱎘" : audio_volume

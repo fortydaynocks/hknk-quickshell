@@ -2,16 +2,16 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
+import Quickshell.Widgets
 import QtQuick.Layouts
 
-Rectangle {
+import Quickshell.Services.Mpris
+
+Item {
     id: root
 
-    color: "transparent"
-
-    clip: true
-
-    property int barCount: 12
+    property int barCount: 3
+    property int barSize: 2
     property var barLevels: {
         let initialLevels = [];
 
@@ -22,14 +22,16 @@ Rectangle {
         }
         return initialLevels;
     }
-    
+
+    property real glowThreshold: 0.8
+    property real darkThreshold: 0.2
 
     property string cavaConfig: [
 
         "[general]",
         "autosens = 1",
         "sensitivity = 100",
-        "bars = " + root.barCount,
+        "bars = " + barCount,
         "framerate = 60",
 
         "ower_cutoff_freq = 50",
@@ -45,35 +47,41 @@ Rectangle {
         "channels = mono",
 
         "[smoothing]",
-        "monstercat = 1",
+        "monstercat = 0",
         "waves = 0",
-        "noise_reduction = 10",
+        "noise_reduction = 5",
     ].join("\\n")
 
-    RowLayout {
-        id: layout
+    anchors.fill: parent
+    clip: true
 
+    Item {
         anchors.fill: parent
-        anchors.margins: 6
 
-        spacing: 1
+        RowLayout {
+            id: layout
+            anchors.fill: parent
+            spacing: 0
 
-        Repeater {
-            model: barLevels
+            Repeater {
+                model: barLevels
 
-            Item {
-                id: barContainer
-                implicitWidth: 2
-                implicitHeight: parent.height
+                Item {
+                    Layout.alignment: Qt.AlignBottom | Qt.AlignHCenter
 
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
+                    implicitWidth: barSize
+                    implicitHeight: parent.height
+                    
+                    Rectangle {
+                        anchors.bottom: parent.bottom
 
-                    implicitWidth: parent.width
-                    implicitHeight: Math.max(width, (barSize - (padding * 2)) * modelData)
-                    opacity: Math.max(0.5, modelData)
+                        property real sizePercent: height / parent.height
 
-                    color: theme.colors.accent
+                        implicitWidth: parent.width
+                        implicitHeight: parent.height * modelData
+
+                        color: hovering ? theme.colors.white : sizePercent >= glowThreshold ? Qt.lighter(mediaColor, 2): (sizePercent > darkThreshold ? mediaColor : Qt.darker(mediaColor, 2) )
+                    }
                 }
             }
         }
@@ -105,4 +113,5 @@ Rectangle {
             }
         }
     }
+
 }

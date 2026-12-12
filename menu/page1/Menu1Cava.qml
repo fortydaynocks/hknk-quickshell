@@ -28,7 +28,7 @@ Item {
         "[general]",
         "autosens = 1",
         "sensitivity = 100",
-        "bars = " + Math.floor(root.width / barSize),
+        "bars = " + barCount,
         "framerate = 60",
 
         "ower_cutoff_freq = 50",

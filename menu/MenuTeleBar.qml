@@ -6,19 +6,20 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 
 import qs.components
-import qs.menu.widgets
 
 Item {
     id: root
 
+    property bool noBar: false
     property bool enabled: true
+    property bool fill: false
 
     property var barName: "ABC"
     property var valueName: "DEF"
     property var barSegments: 20
 
-    property real value: 0
-    property real valueMax: 2
+    property real value: 1
+    property real valueMax: 1
     property real valuePercent: value / valueMax
 
     implicitWidth: parent.width
@@ -33,7 +34,7 @@ Item {
         Item {}
 
         Item {
-            implicitWidth: root.width / 6
+            implicitWidth: root.width / 5
             implicitHeight: root.height
 
             Text {
@@ -41,23 +42,23 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
 
                 font.family: theme.fontBlack; font.weight: 400; font.pointSize: 10
-                color: theme.colors.white
+                color: root.enabled ? (fill ? theme.colors.white : colorLerp(theme.colors.grey, theme.colors.white, valuePercent)) : theme.colors.grey
 
                 text: root.barName
             }
-
-            
         }
 
         Item {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
 
-            implicitHeight: root.height / 2
+            implicitHeight: root.height * 0.1
 
             RowLayout {
                 anchors.fill: parent
                 spacing: padding
+
+                visible: !root.noBar
 
                 Repeater {
                     model: barSegments
@@ -72,15 +73,14 @@ Item {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
 
-                        color: root.enabled ? (indexPercent <= valuePercent ? (greaterThanValue ? (value > segmentDist ? theme.colors.white : theme.colors.accent) : theme.colors.accent) : theme.colors.grey) : theme.colors.grey
-                    
+                        color: root.enabled ? ( root.fill ? theme.colors.white : (indexPercent <= valuePercent ? (greaterThanValue ? theme.colors.white : theme.colors.accent) : theme.colors.grey)) : theme.colors.grey
                     }
                 }
             }
         }
 
         Item {
-            implicitWidth: root.width / 6
+            implicitWidth: root.width / 5
             implicitHeight: root.height
 
             Text {
@@ -88,7 +88,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
 
                 font.family: theme.fontBlack; font.weight: 400; font.pointSize: 10
-                color: theme.colors.white
+                color: root.enabled ? (fill ? theme.colors.white : colorLerp(theme.colors.grey, theme.colors.white, valuePercent)) : theme.colors.grey
 
                 text: root.valueName
             }

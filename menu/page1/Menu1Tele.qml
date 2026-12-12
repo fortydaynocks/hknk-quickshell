@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 
 import qs.components
-import qs.menu.widgets
+import qs.menu
 
 Item {
     id: root
@@ -28,7 +28,7 @@ Item {
             Layout.fillWidth: true
             spacing: padding
 
-            visible: false
+            visible: true
 
             Rectangle {
                 implicitWidth: labelTele.implicitWidth + (padding * 2)
@@ -49,32 +49,57 @@ Item {
 
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: layout.implicitHeight
-
+                Layout.fillHeight: true
                 border.width: strokeWidth; border.color: theme.colors.accent
                 color: theme.colors.bg
             }
         }
         
-        
-        MenuTeleBar {}
-        MenuTeleBar {}
+        //  TELEMETRY BARS
+
+        //MenuTeleBar {
+            //noBar: true
+
+            //barName: "UPTIME"
+            //valueName: uptime
+            
+        //}
 
         MenuTeleBar {
+            enabled: !audio_volumeMuted
+
+            barName: "VOL"
+            valueName: audio_volumeMuted ? "MUTED" : audio_volume + "%"
+
+            value: audio_volume
+            valueMax: 100
+        }
+
+        MenuTeleBar {
+            enabled: hasNetwork
+            fill: true
+
+            barName: "NET"
+            valueName: "******"//network.name
+
+            value: network.signalStrength || 0
+            valueMax: 1
+        }
+        
+        MenuTeleBar {
             barName: "RAM"
-            valueName: memoryFree + " GB"
-            value: memoryFree
+            valueName: (memoryTotal - memoryUsed).toFixed(1) + " GB"
+
+            value: memoryUsed
             valueMax: memoryTotal
         }
+
+        MenuTeleBar {
+            barName: "DISK"
+            valueName: diskLeft.toFixed(1) + " GB"
+
+            value: (diskTotal - diskLeft)
+            valueMax: diskTotal
+        }
     }
-
-
-
-
-
-
-
-
-
-
 }

@@ -21,7 +21,7 @@ Scope {
     property int padding: 4
     property int strokeWidth: 2
 
-    property bool menuOpen: true
+    property bool menuOpen: false
 
     Variants {
         model: Quickshell.screens
@@ -99,6 +99,7 @@ Scope {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: padding
 
+                                BarMedia {}
                                 Rectangle { Layout.alignment: Qt.AlignHCenter; implicitWidth: parent.width - (padding * 2); implicitHeight: strokeWidth; color: theme.colors.dark2 }
                                 BarGauges {}
                                 BarAudio {}

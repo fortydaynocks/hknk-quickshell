@@ -79,8 +79,6 @@ ColumnLayout {
                 stdout: StdioCollector {
                     onStreamFinished: processUptime.value = Qt.formatTime(text.trim(), "hh'h' mm'm' ss's'").toUpperCase() //text.trim()
                 }
-
-                
             }
 
             Timer { interval: 1000; running: true; repeat: true; onTriggered: { processUptime.running = true } }

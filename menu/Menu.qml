@@ -6,113 +6,74 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 
 import qs.components
-import qs.menu.widgets
+import qs.menu.page1
 
 Item {
     id: menuRoot
+
+    property int menuPage: 1
 
     anchors.fill: parent
     clip: true
 
     MenuBG_Grid {}
-    Shape_Focus { anchors.fill: parent; color: theme.colors.white }
 
-    Item {
+    RowLayout {
         anchors.fill: parent
-        anchors.margins: padding
+        spacing: padding
 
-        ColumnLayout {
-            anchors.top: parent.top
-            anchors.bottom: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            
-            spacing: padding
+        Item {
+            Layout.fillHeight: true
+            implicitWidth: 30
 
-            MenuTime {}
-            MenuMedia {}
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: padding
+                spacing: padding * 2
 
-            Item { implicitHeight: padding }
-            Rectangle { Layout.alignment: Qt.AlignHCenter; implicitWidth: parent.width / 2; implicitHeight: strokeWidth; color: theme.colors.white; opacity: 0.2 }
-            Item { implicitHeight: padding }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: padding
-
-                Rectangle {
+                MenuNav { thisPage: 1; icon: "󰍜"; title: "MENU" }
+                MenuNav { thisPage: 2; icon: "󰎇"; title: "MEDIA" }
+                MenuNav { thisPage: 3; icon: ""; title: "INFO" }
+                Item { Layout.fillHeight: true }
+                Item {
                     Layout.fillWidth: true
-                    implicitHeight: 200
-                    
-                    color: "transparent"
+                    implicitHeight: labelNav.implicitWidth + (padding * 2)
 
-                    Shape_Outline { anchors.fill: parent; color: theme.colors.accent; opacity: 0.2 }
-                    //Shape_Focus { anchors.fill: parent; color: theme.colors.white }
+                    Text {
+                        id: labelNav
 
-                    RowLayout {
-                        anchors.top: parent.top
-                        implicitWidth: parent.width
-                        spacing: padding
+                        anchors.centerIn: parent
+                        rotation: -90
 
-                        Shape_4Star {
-                            implicitWidth: 20
-                            implicitHeight: 20
+                        font.family: theme.fontBlack; font.weight: 400; font.pointSize: 10
 
-                            color: theme.colors.accent
-                        }
-
-                        Rectangle {
-                            Layout.fillWidth: true
-                            implicitHeight: 20
-
-                            color: theme.colors.accent
-                            clip: true
-
-                            Shape_4Star {
-                                x: -(implicitWidth / 2)
-                                anchors.verticalCenter: parent.verticalCenter
-
-                                implicitWidth: parent.height
-                                implicitHeight: parent.height
-
-                                color: theme.colors.bg
-                            }
-
-                        }
-                    }
-                }
-
-                Rectangle {
-                    
-                    Layout.fillHeight: true
-                    implicitWidth: 100
-
-                    color: theme.colors.bg
-                    clip: true
-
-                    Shape_Outline { anchors.fill: parent; color: theme.colors.white }
-                    MenuSphere {
-                        x: padding * 2
-
-                        implicitWidth: parent.height - (padding * 2);
-                        implicitHeight: parent.height
+                        color: theme.colors.white
+                        text: "NAVIGATION"
                     }
                 }
             }
+        }
 
-            Item { implicitHeight: padding }
-            Rectangle { Layout.alignment: Qt.AlignHCenter; implicitWidth: parent.width / 2; implicitHeight: strokeWidth; color: theme.colors.white; opacity: 0.2 }
-            Item { implicitHeight: padding }
+        Rectangle {
+            Layout.fillHeight: true
+            implicitWidth: strokeWidth
+            
+            color: theme.colors.grey
+        }
+    
+        Item {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+
+            clip: true
+            
+            Shape_Focus { anchors.fill: parent; color: theme.colors.white }
 
             Item {
-                Layout.fillWidth: true
-                implicitHeight: tele.implicitHeight + (tele.anchors.margins * 2)
-
-                visible: true
-
-                Shape_Focus { anchors.fill: parent; color: theme.colors.white }
-                MenuTele { id: tele }
+                anchors.fill: parent
+                
+                Menu1 {}
             }
         }
     }
-}
+}   

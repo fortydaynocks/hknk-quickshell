@@ -32,7 +32,7 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter
             horizontalAlignment: Text.AlignHCenter
 
-            font.family: theme.fontBlack; font.weight: 800; font.pointSize: 11
+            font.family: theme.fontBlack; font.weight: 400; font.pointSize: 11
             color: theme.colors.bg
 
             text: Qt.formatTime(clock.date, "hh\nmm")
