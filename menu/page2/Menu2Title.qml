@@ -25,8 +25,6 @@ Item {
 
             color: mediaColor
 
-            
-
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 x: -(width / 2)
