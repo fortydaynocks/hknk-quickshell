@@ -21,7 +21,7 @@ Scope {
     property int padding: 4
     property int strokeWidth: 2
 
-    property bool menuOpen: false
+    property bool menuOpen: true
 
     Variants {
         model: Quickshell.screens
@@ -149,7 +149,7 @@ Scope {
 
                 PanelWindow { screen: modelData; anchors.top: true; anchors.left: true; anchors.right: true; implicitHeight: strokeWidth; color: theme.colors.accent }
                 PanelWindow { screen: modelData; anchors.bottom: true; anchors.left: true; anchors.right: true; implicitHeight: strokeWidth; color: theme.colors.accent }
-                PanelWindow { screen: modelData; visible: !barRoot.menuOpen; anchors.top: true; anchors.bottom: true; anchors.left: true; implicitWidth: strokeWidth; color: theme.colors.accent }
+                PanelWindow { screen: modelData; anchors.top: true; anchors.bottom: true; anchors.left: true; implicitWidth: strokeWidth; color: theme.colors.accent } // visible: !barRoot.menuOpen;
                 PanelWindow { screen: modelData; anchors.top: true; anchors.bottom: true; anchors.right: true; implicitWidth: strokeWidth; color: theme.colors.accent }
             }
         }

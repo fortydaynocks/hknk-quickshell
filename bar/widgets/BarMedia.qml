@@ -120,11 +120,13 @@ Item {
     MouseArea {
         anchors.fill: parent
         hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
 
         onClicked: function(mouse) {
-            if (mouse.button == Qt.LeftButton && media && media.canControl) {
-                media.isPlaying = !media.isPlaying  
+            if (media && media.canControl) {
+                if (mouse.button == Qt.LeftButton) { media.isPlaying = !media.isPlaying }
+                else if (mouse.button == Qt.RightButton) { media.next() }
+                else if (mouse.button == Qt.MiddleButton) { media.stop() }
             }
         }
 

@@ -130,12 +130,7 @@ Item {
         anchors.right: parent.right
         anchors.margins: padding
 
-        Text {
-            font.family: theme.font.family; font.weight: 900; font.pointSize: 10
-            color: theme.colors.grey
-            
-            text: " > SNEAKY TAGLINE..."
-        }
+        Menu1Tagline { itemTarget: root }
     }
 
     ParallelAnimation {

@@ -47,14 +47,23 @@ Scope {
 
     //  ----------------------------------------------------------------------------------------- |
     //  MEDIA
-    property var media: Mpris.players.values[Mpris.players.values.length - 1] || null
+    property var media: {
+        let player = Mpris.players.values[Mpris.players.values.length - 1]
+        if (player && player.canControl == true && player.canPlay == true) {
+            return player
+        }
+
+        return null   
+    }
     property var media_artist: media ? media.trackArtist : "no artist"
     property var media_title: media ? media.trackTitle : "Unnamed"
-    property var media_artPlaceholder: ""//Qt.resolvedUrl(Quickshell.shellPath("images/audio-placeholder.png"))
-    property var media_art: media ? media.trackArtUrl : mediaArtPlaceholder
+    property var media_artPlaceholder: Quickshell.shellPath("images/audio-placeholder.png")
+    property var media_art: media ? media.trackArtUrl : media_artPlaceholder
     property var media_playing: media ? media.isPlaying : false
 
     property var mediaColor: Qt.lighter(colorQ.getMediaColorsAdj()[1], 1.5) || theme.colors.white
+
+    Behavior on mediaColor { ColorAnimation { duration: 2000; easing.type: Easing.OutCirc }}
 
     ColorQuantizer {
         id: colorQ

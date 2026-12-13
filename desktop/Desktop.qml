@@ -65,8 +65,6 @@ Scope {
                             let color = Qt.rgba(data[0] / 255, data[1] / 255, data[2] / 255, data[3] / 255)
                             let percievedBrightness = (0.2126 * color.r) + (0.7152 * color.g) + (0.0722 * color.b)
 
-                            //console.log("hi")
-                            //console.log(color.hsvValue)
                             return color.hsvValue || 0
                         }
 
@@ -83,8 +81,6 @@ Scope {
 
                         Connections { target: myData; function onWallpaperChanged() { wallpaperSampler.loadImage(myData.wallpaper) } }
                     }
-
-                    
                 }
             }
         }

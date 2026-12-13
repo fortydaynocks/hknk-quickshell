@@ -6,12 +6,14 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 
 import qs.components
+
 import qs.menu.page1
+import qs.menu.page2
 
 Item {
     id: menuRoot
 
-    property int menuPage: 1
+    property int menuPage: 2
 
     anchors.fill: parent
     clip: true
@@ -33,7 +35,9 @@ Item {
 
                 MenuNav { thisPage: 1; icon: "󰍜"; title: "MENU" }
                 MenuNav { thisPage: 2; icon: "󰎇"; title: "MEDIA" }
-                MenuNav { thisPage: 3; icon: ""; title: "INFO" }
+                MenuNav { thisPage: 3; icon: "󰌘"; title: "CONNECTIONS" }
+                MenuNav { thisPage: 4; icon: ""; title: "INFO" }
+
                 Item { Layout.fillHeight: true }
                 Item {
                     Layout.fillWidth: true
@@ -73,6 +77,7 @@ Item {
                 anchors.fill: parent
                 
                 Menu1 {}
+                Menu2 {}
             }
         }
     }

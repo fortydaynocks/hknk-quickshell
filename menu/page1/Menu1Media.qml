@@ -13,8 +13,11 @@ import qs.menu.page1
 Rectangle {
     id: root
 
-    property var mediaPosFormat: Math.floor(media.position / 60) + ":" + Math.floor(media.position % 60).toString().padStart(2, "0") || "0:00"
-    property var mediaLengthFormat: Math.floor(media.length / 60) + ":" + Math.floor(media.length % 60).toString().padStart(2, "0") || "0:00"
+    property var mediaPos: media.position || 1
+    property var mediaLength: media.length || 1
+
+    property var mediaPosFormat: Math.floor(mediaPos / 60) + ":" + Math.floor(mediaPos % 60).toString().padStart(2, "0") || "0:00"
+    property var mediaLengthFormat: Math.floor(mediaLength / 60) + ":" + Math.floor(mediaLength % 60).toString().padStart(2, "0") || "0:00"
 
     Layout.fillWidth: true
     implicitHeight: 110
@@ -178,7 +181,7 @@ Rectangle {
                 font.family: theme.fontBlack; font.weight: 100; font.pointSize: 8
                 color: mediaColor
 
-                text: "[ PAUSED ]"
+                text: "[ STOPPED ]"
 
                 visible: !media.isPlaying
             }
@@ -194,7 +197,7 @@ Rectangle {
                 Rectangle {
                     anchors.left: parent.left
 
-                    implicitWidth: parent.width * (media.position / media.length)
+                    implicitWidth: parent.width * (mediaPos / mediaLength)
                     implicitHeight: parent.height
 
                     color: mediaColor
@@ -213,6 +216,7 @@ Rectangle {
 
     FrameAnimation {
         running: true
-        onTriggered: media.positionChanged()
+        onTriggered: if (media) { mediaPosChanged() }
+
     }
 }
